@@ -77,3 +77,4 @@ for name in ['tavern','gate']:
     page.write_text(page.read_text().replace('</head>', '<style>html,body{overscroll-behavior-y:contain}</style></head>'))
 for name in ['raid','journal']:
     shutil.rmtree(root/'read'/name)
+shutil.copytree('dnf-portfolio', root/'dnf-portfolio', dirs_exist_ok=True)
