@@ -1,36 +1,78 @@
 (() => {
-  const documents = [...document.querySelectorAll('.brief-row')];
+  const catalog = document.querySelector('.brief-catalog');
+  const documents = [...catalog.querySelectorAll('.brief-row')];
   const reader = document.getElementById('game-reader');
   const list = document.querySelector('.reading-surface');
-  const production = document.getElementById('production-docs');
-  const contents = document.querySelector('.portfolio-toc');
-  const groupLinks = contents.querySelectorAll('a[href="#portfolio"], a[href="#production-docs"]');
+  const frameHost = reader.querySelector('.frame-host');
+  const close = reader.querySelector('.close-doc');
+  let current = null;
+  let scrollPosition = 0;
 
-  // Let the two section links scroll normally, but open individual titles in the reader.
-  contents.addEventListener('click', event => {
-    const link = event.target.closest('a[href$="-project"]');
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    navigateReader(link.hash);
-  });
-  function markSection() {
-    if (!reader.hidden) return;
-    const atBottom = list.scrollTop + list.clientHeight >= list.scrollHeight - 2;
-    const inProduction = atBottom || production.getBoundingClientRect().top < list.clientHeight * 0.35;
-    activeItem(groupLinks[inProduction ? 1 : 0]);
+  function reveal(item) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const target = frameHost.getBoundingClientRect();
+    const origin = item.getBoundingClientRect();
+    const edges = [origin.top - target.top, target.right - origin.right,
+                   target.bottom - origin.bottom, origin.left - target.left];
+    const inset = edges.map(n => Math.max(0, n) + 'px').join(' ');
+    frameHost.animate([
+      {clipPath: 'inset(' + inset + ')', opacity: 0.3},
+      {clipPath: 'inset(0)', opacity: 1}
+    ], {duration: 360, easing: 'cubic-bezier(.25,.7,.2,1)'});
   }
-  list.addEventListener('scroll', markSection, {passive: true});
-  addEventListener('hashchange', markSection);
-  addEventListener('resize', markSection);
-  addEventListener('pageshow', markSection);
-  new MutationObserver(markSection).observe(reader, {attributes: true, attributeFilter: ['hidden']});
-  markSection();
+
+  function displayDocument() {
+    const item = documents.find(link => '#' + link.id === location.hash);
+    if (!item) {
+      if (!current) return;
+      reader.hidden = true;
+      catalog.inert = false;
+      frameHost.replaceChildren();
+      list.scrollTo({top: scrollPosition, behavior: 'instant'});
+      current.focus({preventScroll: true});
+      current = null;
+      return;
+    }
+    if (current === item) return;
+    if (!current) scrollPosition = list.scrollTop;
+    current = item;
+    const frame = document.createElement('iframe');
+    frame.title = item.querySelector('h2').textContent + ' 문서';
+    frame.src = item.href;
+    catalog.inert = true;
+    reader.hidden = false;
+    frameHost.replaceChildren(frame);
+    reveal(item);
+    close.focus({preventScroll: true});
+  }
+
+  function navigate(hash) {
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    displayDocument();
+  }
+  function closeDocument() {
+    if (current) navigate('#portfolio');
+  }
+  catalog.addEventListener('click', event => {
+    const item = event.target.closest('a.brief-row');
+    if (!item || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate('#' + item.id);
+  });
+  close.addEventListener('click', closeDocument);
   reader.querySelector('.switch-doc').addEventListener('click', () => {
-    const current = documents.findIndex(link => '#' + link.id === location.hash);
-    const next = documents[(current + 1) % documents.length];
-    navigateReader('#' + next.id);
+    const next = documents[(documents.indexOf(current) + 1) % documents.length];
+    navigate('#' + next.id);
+  });
+  reader.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
+    const box = reader.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX >= box.right ||
+        event.clientY < box.top || event.clientY >= box.bottom) closeDocument();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !reader.hidden) closeDocument();
+    if (event.key === 'Escape') closeDocument();
   });
+  addEventListener('hashchange', displayDocument);
+  displayDocument();
 })();
