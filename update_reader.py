@@ -17,8 +17,11 @@ s = s[:intro] + '''<h1 id="feature-title"><span>“이번 턴엔 뭘 할까?”<
 start = s.index('<section id="ai"')
 end = s.index('<section id="games"', start)
 s = s[:start] + Path('keywords.html').read_text() + s[end:]
-s = s.replace('</head>', '<link rel="stylesheet" href="keywords.css"></head>')
-shutil.copyfile('keywords.css', root / 'keywords.css')
+s = s.replace('최우수 디자인 선정, 특허 등록', '최우수 디자인 선정, 특허 공개')
+s = s.replace('</head>', '<link rel="stylesheet" href="keywords.css?v=photos"><script defer src="keywords.js"></script></head>')
+for asset in ['keywords.css', 'keywords.js']:
+    shutil.copyfile(asset, root / asset)
+shutil.copytree('keyword-photos', root / 'keyword-photos', dirs_exist_ok=True)
 s = s.replace('게임 제작·기획 문서', '게임 제작 문서').replace('제작·기획 문서', '게임 제작 문서')
 s = re.sub(r'<section class="book-group book-group-planning".*?</section>', '', s, flags=re.S)
 s = re.sub(r'<template id="(?:media|brief)-(?:raid|journal)".*?</template>', '', s, flags=re.S)
