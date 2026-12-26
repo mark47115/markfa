@@ -46,11 +46,20 @@
   }
 
   document.querySelector('.keyword-stories').addEventListener('click', event => {
-    const link = event.target.closest('.keyword-media figure a, a.photo-open');
+    const link = event.target.closest('.keyword-media figure a, a.photo-open:not([target])');
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     openGallery(link);
   });
+  // Support links to the examples even when the disclosure starts closed.
+  function showLinkedCase() {
+    if (!['#ai-tavern', '#ai-gate'].includes(location.hash)) return;
+    const item = document.getElementById(location.hash.slice(1));
+    item.closest('details').open = true;
+    item.scrollIntoView({block: 'start'});
+  }
+  addEventListener('hashchange', showLinkedCase);
+  showLinkedCase();
   previous.addEventListener('click', () => select(current - 1));
   next.addEventListener('click', () => select(current + 1));
   viewer.querySelector('.photo-close').addEventListener('click', () => viewer.close());

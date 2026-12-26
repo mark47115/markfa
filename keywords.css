@@ -148,18 +148,67 @@
 @media (max-width: 370px) {
   .event-portraits, .event-mixed {grid-template-columns: minmax(0,1fr)}
 }
-/* The AI case studies share one panel, with both projects visible on the page. */
 #ai {
-  --ai-rule: #584c59;
+  --ai-rule: #645567;
   background: var(--poster);
+  row-gap: clamp(28px, 3vw, 48px);
 }
-.ai-jump {
-  display: flex;
-  flex-wrap: wrap;
-  grid-area: 1 / 2;
-  gap: 8px;
+.ai-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(30px, 5vw, 72px);
 }
-.ai-jump a, .ai-doc {
+#ai .keyword-copy {display: block}
+#ai .ai-label {
+  margin: 0 0 14px;
+  color: var(--gold);
+  font-weight: 750;
+  line-height: 1.4;
+}
+#ai-title {
+  font-size: clamp(40px, 4vw, 59px);
+  line-height: 1.16;
+  letter-spacing: -.05em;
+}
+.ai-intro .keyword-copy p:last-child {max-width: 23em; margin-top: 24px}
+.ai-strengths {border-top: 2px solid var(--poster-text)}
+.ai-strengths li {
+  position: relative;
+  border-bottom: 1px solid var(--ai-rule);
+  padding: 20px 0 22px 44px;
+}
+.ai-strengths li::before {
+  content: counter(stage, decimal-leading-zero) ".";
+  position: absolute;
+  left: 0;
+  top: 21px;
+  font: 750 16px/1.6 var(--font);
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.ai-strengths li > span {
+  display: inline-block;
+  border: 1px solid #b49874;
+  padding: 2px 9px;
+  font: 700 14px/1.55 var(--font);
+  color: var(--gold);
+}
+.ai-strengths h3 {
+  margin: 10px 0 8px;
+  font: 800 clamp(21px,1.8vw,27px)/1.4 var(--font);
+  letter-spacing: -.035em;
+  color: var(--poster-text);
+}
+.ai-strengths p {margin: 0; color: var(--poster-muted); font-size: 16px; line-height: 1.78}
+.ai-strengths strong, .ai-strengths .ai-result {color: var(--gold); font-weight: 700}
+.ai-strengths .ai-result {margin-top: 10px; font-size: 15px}
+.ai-process h3 {font: 750 20px/1.45 var(--font); margin: 0 0 14px}
+.ai-examples {border-top: 1px solid var(--ai-rule)}
+#ai .ai-examples > summary {font-size: 19px; gap: 16px; min-height: 54px; padding: 18px 0 0}
+.ai-examples > summary span {font: 500 15px/1.6 var(--font); color: var(--poster-muted)}
+.ai-examples[open] > summary {margin-bottom: 22px}
+.ai-case + .ai-case {margin-top: 34px}
+.ai-doc {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -173,7 +222,7 @@
   border-radius: 8px;
   text-decoration: none;
 }
-.ai-jump a:hover, .ai-doc {
+.ai-doc {
   background: var(--gold);
   color: var(--poster);
   border-color: var(--gold);
@@ -182,7 +231,7 @@
 #ai :focus-visible {outline: 3px solid var(--gold); outline-offset: 3px}
 #ai ol {list-style: none; padding: 0; margin: 0; counter-reset: stage}
 #ai li {counter-increment: stage}
-.ai-process ol, .ai-method-notes dl {
+.ai-process ol {
   display: grid;
   grid-template-columns: repeat(4, minmax(0,1fr));
   gap: var(--photo-gap);
@@ -209,8 +258,6 @@
   font-variant-numeric: tabular-nums;
   font-weight: 800;
 }
-.ai-method-notes {margin-top: 24px; border-top: 1px solid var(--ai-rule)}
-.ai-method-notes dl {grid-template-columns: repeat(3,minmax(0,1fr)); padding: 6px 0 18px}
 #ai summary {
   display: flex;
   min-height: 46px;
@@ -265,7 +312,7 @@
 .ai-evidence-copy h4 {margin: 24px 0 12px; font-size: 19px}
 .ai-steps li {border-top: 1px solid var(--ai-rule)}
 .ai-steps li:last-child {border-bottom: 1px solid var(--ai-rule)}
-#ai details p {margin: 0 0 16px 30px}
+#ai .ai-steps p {margin: 0 0 16px 30px}
 @media (max-width: 1050px) {
   .ai-process ol {grid-template-columns: repeat(2,minmax(0,1fr))}
   .ai-case-body {grid-template-columns: minmax(0,1fr)}
@@ -273,7 +320,11 @@
   .ai-portrait {max-width: 560px; justify-self: center}
 }
 @media (max-width: 860px) {
-  .ai-method-notes dl {grid-template-columns: minmax(0,1fr)}
+  .ai-intro {grid-template-columns: minmax(0,1fr); gap: 22px}
+  #ai-title {font-size: clamp(32px, 6.7vw, 44px)}
+  .ai-intro .keyword-copy p:last-child {margin: 16px 0 0; max-width: none}
+  .ai-strengths li {padding: 18px 0 20px 36px}
+  .ai-strengths li::before {top: 19px}
   .ai-case-heading {grid-template-columns: minmax(0,1fr); gap: 14px}
   .ai-doc {grid-area: auto; justify-self: start}
 }
@@ -281,15 +332,24 @@
   .ai-process ol, #ai-tavern .keyword-media {grid-template-columns: minmax(0,1fr)}
   .ai-process li {padding-top: 12px}
   .ai-case-heading h3 {display: grid}
-  .ai-jump a, .ai-doc {font-size: 14px; padding: 8px 12px}
-  .ai-jump a {flex: 1 0 auto}
+  .ai-doc {font-size: 14px; padding: 8px 12px}
   #ai summary {font-size: 15px}
-  .ai-method-notes {margin-top: 18px}
+  .ai-strengths li {padding-left: 0}
+  .ai-strengths li > span {margin-left: 36px}
+  .ai-strengths p, .ai-strengths .ai-result {font-size: 15px}
+  #ai .ai-examples > summary {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 4px 0;
+    font-size: 17px;
+  }
+  .ai-examples > summary span {grid-column: 1; font-size: 14px}
+  .ai-examples > summary::after {grid-area: 1 / 2 / span 2}
   .ai-case {padding-top: 20px}
 }
 @media print {
   #ai {--ai-rule: var(--rule)}
-  #ai .ai-jump, .ai-doc {display: none}
+  .ai-doc {display: none}
 }
 html:has(#keyword-viewer[open]) {overflow: hidden}
 #keyword-viewer {

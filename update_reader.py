@@ -7,6 +7,12 @@ from battlefield import publish_workbook
 
 root = Path('public')
 source = (root / 'index.html').read_text(encoding='utf-8')
+patent = '딜레이를 부여하는 소통 AI 로봇 시스템'
+patent_url = 'https://patents.google.com/patent/KR20250118269A/ko'
+source = source.replace(
+    f'>{patent}<',
+    f'><a href="{patent_url}" target="_blank" rel="noopener">{patent} ↗</a><',
+)
 reference = Path('dnf-portfolio/포트폴리오_자료')
 
 # Reuse the DNF portfolio's document cards independently of its sidebar and navigation.
@@ -178,8 +184,8 @@ intro = intro[:intro.index('<h1')] + '''<h1 id="feature-title"><span>“이번 �
 intro = intro.replace('href="#profile-details"', 'href="profile.html"').replace('>↓</span>', '>→</span>')
 intro = intro.replace('최우수 디자인 선정, 특허 등록', '최우수 디자인 선정, 특허 공개')
 intro += Path('keywords.html').read_text(encoding='utf-8')
-write_page('overview', intro, '''<link rel="stylesheet" href="keywords.css?v=ai-1">
-  <script defer src="keywords.js?v=gallery-1"></script>
+write_page('overview', intro, '''<link rel="stylesheet" href="keywords.css?v=workflow-2">
+  <script defer src="keywords.js?v=workflow-2"></script>
   <script>
     function followPreviousLink() {
       const destinations = {
