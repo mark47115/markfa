@@ -1,28 +1,40 @@
 #keywords {
-  background: var(--ai-paper);
+  background: var(--paper);
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 .keyword-stories {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(20px, 2.2vw, 36px);
 }
 .keyword-stories article {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  padding: clamp(18px, 2.2vw, 32px);
+  background: var(--ai-paper);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.keyword-stories article:first-child {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1.1fr 1fr;
+  column-gap: clamp(28px, 4vw, 64px);
+  align-content: center;
+  grid-template-rows: auto auto auto auto;
 }
 .keyword-stories h3 {
-  margin: 22px 0 12px;
-  font-size: clamp(21px, 1.85vw, 27px);
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2vw, 32px);
   letter-spacing: -.045em;
   line-height: 1.35;
 }
 .keyword-stories p {
   font-size: 16px;
   line-height: 1.85;
-  margin: 0;
+  margin: 14px 0 22px;
   color: var(--soft);
 }
 .keyword-media {
@@ -34,7 +46,9 @@
   contain: size;
   align-self: start;
   flex: none;
+  margin-top: auto;
 }
+.patent-preview {grid-column: 2; grid-row: 1 / 5; align-self: center; margin: 0}
 .keyword-media a {
   min-width: 0;
   min-height: 0;
@@ -62,8 +76,7 @@
   align-items: center;
   justify-content: space-between;
   min-height: 44px;
-  margin-top: auto;
-  padding-top: 16px;
+  margin-top: 10px;
   color: var(--green);
   font-size: 15px;
   font-weight: 700;
@@ -147,21 +160,9 @@ html:has(#keyword-viewer[open]) {overflow: hidden}
   .keyword-media:not(.patent-preview) a:hover img {transform: scale(1.045)}
   .photo-strip button:hover {opacity: 1}
 }
-@media (max-width: 1060px) {
-  .keyword-stories {grid-template-columns: 1fr; gap: 32px}
-  .keyword-stories article {
-    display: grid;
-    grid-template-columns: 40% 1fr;
-    column-gap: 24px;
-    align-content: start;
-    grid-template-rows: auto 1fr auto;
-  }
-  .keyword-media {grid-row: 1 / 4}
-  .keyword-stories h3 {margin-top: 0}
-}
-@media (max-width: 720px) {
-  .keyword-stories article {display: block}
-  .keyword-stories h3 {margin: 16px 0 8px}
+@media (max-width: 760px) {
+  .keyword-stories {grid-template-columns: 1fr; gap: 20px}
+  .keyword-stories article:first-child {display: flex}
   #keywords-title {text-wrap: balance}
   #photo-caption {font-size: 14px}
 }

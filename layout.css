@@ -1,0 +1,138 @@
+/* The general portfolio shares the DNF page structure and uses its own paper and ink palette. */
+.portfolio-dock, .portfolio-toc {
+  background: var(--deep);
+  border-color: #65535d;
+  color: var(--chalk);
+}
+.portfolio-dock a, .portfolio-toc a {color: var(--chalk)}
+.portfolio-dock a:not([aria-current]):hover,
+.portfolio-toc a:not([aria-current]):hover,
+.portfolio-toc summary:hover {background: #56434e}
+.portfolio-dock a[aria-current], .portfolio-toc a[aria-current] {color: var(--poster)}
+.page .page-title h1, .brief-copy h2 {
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 800;
+}
+.poster-copy h1 span:last-child {color: var(--gold)}
+.tool-chip, .keyword-boxes > * {
+  background: var(--paper);
+  color: var(--green);
+  box-shadow: none;
+}
+.brief-row {
+  box-shadow: 0 2px 6px #35212c0a;
+  border-color: var(--rule);
+  --art-brightness: 1;
+}
+.brief-row:is(:hover,:focus-visible) {
+  --underline: var(--green);
+  border-color: var(--green);
+  box-shadow: 0 3px 12px #35212c20;
+}
+.brief-row:focus-visible {outline-color: var(--green)}
+.brief-copy p {font-size: 16px}
+.brief-media img {object-position: center 42%}
+#game-reader .frame-host, #game-reader iframe {display: block; width: 100%; height: 100%; border: 0}
+#game-reader .close-doc, #game-reader .switch-doc {
+  position: absolute;
+  top: auto;
+  bottom: max(12px,env(safe-area-inset-bottom));
+  right: 18px;
+  z-index: 1;
+  width: 90px;
+  padding: 0;
+  min-height: 44px;
+  color: var(--chalk);
+  background: var(--deep);
+  border: 1px solid var(--line-dark);
+  border-radius: 5px;
+  font: 700 14px var(--font);
+}
+#game-reader .switch-doc {right: 114px; width: 126px}
+#game-reader .switch-doc:is(:hover,:focus-visible) {color: var(--poster); background: var(--gold)}
+body:has(#keyword-viewer[open]) .reading-surface,
+body:has(#game-reader:not([hidden])) .reading-surface {overflow: hidden}
+.reading-surface {
+  inset-block-end: max(var(--folio-dock-space), var(--reading-clearance, 0px));
+  scroll-padding-bottom: 10px;
+}
+.reading-surface:has(#game-reader:not([hidden])) {inset-block-end: 0}
+.reading-surface main {min-height: 100%; padding-bottom: 0}
+.portfolio-toc {right: max(22px, 1.6vw)}
+.resume-section h2, #genres, #game-results {scroll-margin-top: 24px}
+.genre-filters {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(116px, 10vw, 152px);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  gap: 4px;
+}
+.genre-filters button {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  scroll-snap-align: start;
+  background: var(--ai-paper);
+  padding: 0 0 10px;
+  border: 0;
+  font-size: 15px;
+}
+.genre-filters button img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  margin-bottom: 8px;
+  filter: grayscale(.9) sepia(.25);
+  opacity: .78;
+}
+.genre-filters button:is(.selected,:hover,:focus-visible) img {filter: none; opacity: 1}
+.genre-filters button:focus-visible {outline-offset: -3px}
+.genre-filters button.selected {color: var(--gold)}
+.genre-filters button span {margin: 0; font-weight: 500; font-size: 13px}
+.genre-filters button span::after {content: "편"}
+.library-toolbar {gap: 12px; flex-wrap: wrap}
+.game-search {margin-left: auto}
+.genre-controls {display: flex; gap: 4px}
+.genre-controls button {height: 44px; width: 44px; border: 1px solid var(--rule); font: 28px/1 sans-serif}
+.genre-controls button:disabled {opacity: .45}
+@media (prefers-reduced-motion: no-preference) {
+  .genre-filters {scroll-behavior: smooth}
+}
+@media (max-width: 620px) {
+  .game-search {order: 3; width: 100%; margin: 0}
+  .game-search input {flex: 1; min-width: 0}
+  .genre-controls {margin-left: auto}
+}
+.game-row img {border-radius: 6px}
+.game-list .game-row[hidden] {display: none}
+@media (min-width: 961px) {
+  main > .page, .feature-poster {
+    padding-inline-start: max(4vw, (100% - 1200px - var(--toc-width)) / 2);
+    padding-inline-end: max(calc(var(--toc-width) + 3.5vw), (100% - 1200px + var(--toc-width)) / 2);
+  }
+  main > #home {padding: 0}
+}
+@media (min-width: 961px) and (max-width: 1220px) {
+  .home-overview {grid-template-columns: 1fr 1fr}
+  .profile-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-column: 1 / -1;
+    gap: 20px;
+  }
+}
+@media (max-width: 960px) {
+  .portfolio-toc:not([open]) {padding: 1px}
+  .portfolio-toc summary {font-size: 14px}
+  .portfolio-toc {max-height: min(55dvh, 310px)}
+}
+@media (max-width: 420px) {
+  .portfolio-dock a {padding-inline: clamp(6px, 2vw, 9px); font-size: 13px}
+}
+@media print {
+  .portfolio-toc, .portfolio-dock {display: none}
+}
