@@ -170,9 +170,9 @@ def section(start, end):
 
 
 intro = section('<section id="home"', '<section id="portfolio"')
-intro = intro[:intro.index('<h1')] + '''<h1 id="feature-title"><span>“이번 턴엔 뭘 할까?”</span><span>그 고민을 설계합니다.</span></h1>
-      <p class="intro-identity">로봇공학을 전공한 게임 기획자 <strong>정명훈</strong>입니다.</p>
-      <p class="poster-premise">용병을 한 명 더 고용할까, 선술집을 키울까?<br>두 선택이 모두 매력적인 순간을 찾기 위해 직접 게임을 만들고 플레이합니다.</p>
+intro = intro[:intro.index('<h1')] + '''<h1 id="feature-title"><span>회사가 원하는, 게임에 필요한 것을</span> <span>기획하고 설계합니다</span></h1>
+      <p class="intro-identity">회사의 니즈를 충족시켜 드리는 <span>기획자 <strong>정명훈</strong>입니다.</span></p>
+      <p class="poster-premise">데이터를 기반으로 문제를 파악하고 회사가 원하는 방식으로 해결합니다.</p>
       <div class="poster-actions">
         <a class="intro-primary" href="plans.html">기획서와 제작 게임 보기</a>
         <a href="#profile">프로필 보기</a>
@@ -184,7 +184,7 @@ intro = intro[:intro.index('<h1')] + '''<h1 id="feature-title"><span>“이번 �
 intro = intro.replace('href="#profile-details"', 'href="profile.html"').replace('>↓</span>', '>→</span>')
 intro = intro.replace('최우수 디자인 선정, 특허 등록', '최우수 디자인 선정, 특허 공개')
 intro += Path('keywords.html').read_text(encoding='utf-8')
-write_page('overview', intro, '''<link rel="stylesheet" href="keywords.css?v=examples-4">
+write_page('overview', intro, '''<link rel="stylesheet" href="keywords.css?v=intro-5">
   <script defer src="keywords.js?v=examples-4"></script>
   <script>
     function followPreviousLink() {

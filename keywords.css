@@ -1,3 +1,13 @@
+.poster-copy .intro-identity, .poster-copy .poster-premise {
+  max-width: none;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.poster-copy .intro-identity {text-wrap: pretty}
+.intro-identity span {white-space: nowrap}
+@media (max-width: 630px) {
+  .poster-copy h1 {font-size: min(6.95cqi, 43px)}
+}
 #keywords {
   background: var(--paper);
   word-break: keep-all;
