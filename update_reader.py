@@ -1,4 +1,7 @@
-from pathlib import Path
+import base64
+import json
+from pathlib import Path, PurePosixPath
+import re
 import shutil
 
 root = Path('public')
@@ -64,6 +67,59 @@ journal_head = '''<!doctype html><html lang="ko"><head><meta charset="utf-8">
     encoding='utf-8',
 )
 
+
+def publish_doppler(folder):
+    """Serve the original report's illustrations and action frames on demand."""
+    report = Path('doppler.html').read_text(encoding='utf-8')
+    body, loader = report.split('<div id="offline-loading"', 1)
+    bundle, actions = loader.split('<script>window.dopplerActions=', 1)
+    chunks = re.findall(
+        r'<script type="application/octet-stream">([^<]+)</script>\s*'
+        r'<script>dopplerMedia\.unpack\((\[.*?\]),\d+\)</script>', bundle
+    )
+    extensions = {'image/avif': '.avif', 'image/svg+xml': '.svg', 'application/zip': '.zip'}
+    urls = {}
+    written = set()
+    for data, manifest in chunks:
+        offset = 0
+        for key, mime, length in json.loads(manifest):
+            # One archive key is a parent-relative workspace path, never a public filename.
+            if mime == 'application/zip':
+                name = 'illustrated.zip' if key == 'media/illustrated.zip' else 'comments.zip'
+                path = PurePosixPath('media', name)
+            else:
+                if not re.fullmatch(r'media/(?:[\w-]+/)*[\w-]+\.\w+', key):
+                    raise ValueError(f'Unexpected Doppler asset name: {key}')
+                path = PurePosixPath(key).with_suffix(extensions[mime])
+            if path in written or key in urls:
+                raise ValueError(f'Duplicate Doppler asset: {path}')
+            target = folder / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(base64.b64decode(data[offset:offset+length], validate=True))
+            offset += length
+            urls[key] = path.as_posix()
+            written.add(path)
+        if offset != len(data):
+            raise ValueError('Doppler media length mismatch')
+
+    def link(match):
+        tag, key = match.groups()
+        attribute = 'src' if tag.startswith('<img') else 'href'
+        return f'{tag}{attribute}="{urls[key]}"'
+
+    body = re.sub(r'(<(?:a|img)\s[^>]*?)data-media="([^"]+)"', link, body)
+    if 'data-media=' in body or 'media/stills/cover.jpg' not in urls:
+        raise ValueError('Missing Doppler report media')
+    body = body.replace('</head>', '<style>html,body{overscroll-behavior-y:contain}</style></head>')
+    # The interactive monster viewer requests frames dynamically by their original paths.
+    resolver = r'''<script>const dopplerMedia = path => path.replace(/\.(gif|png|jpg)$/, ".avif");
+window.dopplerActions='''
+    actions = actions.replace('<script>dopplerMedia.finish()</script>', '')
+    (folder / 'index.html').write_text(body + resolver + actions, encoding='utf-8')
+
+
+publish_doppler(root / 'read' / 'doppler')
+
 pages = {
     'overview': ('index.html', '소개'),
     'plans': ('plans.html', '기획서'),
@@ -86,7 +142,7 @@ def write_page(key, content, extra_head=''):
   <title>{title} | 정명훈 게임 기획 포트폴리오</title>
   <meta name="description" content="게임 기획자 정명훈의 포트폴리오 · {title}. 게임 기획 문서와 제작 게임 소개, 프로젝트 경험과 플레이 기록.">
   <link rel="stylesheet" href="portfolio.css">
-  <link rel="stylesheet" href="layout.css?v=wide-1">
+  <link rel="stylesheet" href="layout.css?v=doppler">
   {extra_head}
 </head>
 <body data-page="{key}">
@@ -130,6 +186,7 @@ write_page('overview', intro, '''<link rel="stylesheet" href="keywords.css?v=pos
         '#squad-project': 'plans.html', '#cookie-project': 'plans.html',
         '#journal-project': 'plans.html', '#battlefield-project': 'plans.html',
         '#tavern-heros-project': 'plans.html', '#gate-siege-project': 'plans.html',
+        '#doppler-project': 'plans.html',
         '#games': 'games.html', '#played-games': 'games.html', '#profile-details': 'profile.html'
       };
       const page = destinations[location.hash];
