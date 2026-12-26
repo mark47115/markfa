@@ -16,9 +16,64 @@ for asset in ['keywords.css', 'keywords.js', 'plans.js', 'library.js']:
     shutil.copyfile(asset, root / asset)
 shutil.copytree('keyword-photos', root / 'keyword-photos', dirs_exist_ok=True)
 
+design = root / 'design'
+shutil.copytree('design', design, dirs_exist_ok=True)
+pdf_titles = {
+    'raid': '레이드 시뮬레이션',
+    'afterglow': '잔광의 항전',
+    'squad': '스쿼드 파티',
+    'cookie': '소원나무',
+}
+for slug, title in pdf_titles.items():
+    folder = design / slug
+    slides = sorted(folder.glob('*.webp'))
+    images = []
+    for number, slide in enumerate(slides, 1):
+        loading = 'eager' if number == 1 else 'lazy'
+        images.append(f'<img src="{slide.name}" alt="{title} {number}쪽" '
+                      f'width="1920" height="1080" loading="{loading}">')
+    (folder / 'index.html').write_text(f'''<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} | 게임 기획 문서</title>
+  <link rel="stylesheet" href="../reader.css">
+</head>
+<body class="pdf-reader">
+  <header>
+    <h1>{title}</h1>
+    <span><span id="page">1</span> / {len(slides)}</span>
+    <button id="zoom" type="button" aria-controls="slides" aria-pressed="false">확대</button>
+    <a href="original.pdf" target="_blank" rel="noopener">원본 PDF 열기 ↗</a>
+  </header>
+  <main class="viewport" tabindex="0" aria-label="{title} 미리보기">
+    <div id="slides" class="slides">{''.join(images)}</div>
+  </main>
+  <script src="../slides.js"></script>
+</body>
+</html>''', encoding='utf-8')
+
+# The supplied journal starts with its title and styles, without an HTML document shell.
+journal = (design / 'journal.html').read_text(encoding='utf-8')
+journal_head = '''<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html, body {overscroll-behavior-y: contain} body {padding-bottom: 76px}</style>
+'''
+(design / 'journal.html').write_text(
+    journal_head + journal.replace('</style>', '</style></head><body>', 1) + '</body></html>',
+    encoding='utf-8',
+)
+
 pages = {
     'overview': ('index.html', '소개', [('home', '자기소개'), ('profile', '프로필'), ('keywords', '나의 키워드')]),
-    'plans': ('plans.html', '기획서', [('portfolio', '문서 목록'), ('tavern-heros-project', 'Tavern Heros'), ('gate-siege-project', '게이트 공성전')]),
+    'plans': ('plans.html', '기획서', [
+        ('portfolio', '게임 기획 문서'),
+        *((slug + '-project', title) for slug, title in pdf_titles.items()),
+        ('journal-project', '함께 쌓아가는 도감'), ('battlefield-project', '낙화의 전장'),
+        ('production-docs', '제작 게임 소개'),
+        ('tavern-heros-project', 'Tavern Heros'), ('gate-siege-project', '게이트 공성전'),
+    ]),
     'library': ('games.html', '플레이 기록', [('games', '게임 검색'), ('genres', '장르 선택'), ('game-results', '게임 목록')]),
     'details': ('profile.html', '세부 프로필', [('profile-details', '기본 정보'), ('education', '학력사항'), ('projects', '수행 프로젝트'), ('other-details', '특이 사항')]),
 }
@@ -37,9 +92,9 @@ def write_page(key, content, extra_head=''):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title} | 정명훈 게임 기획 포트폴리오</title>
-  <meta name="description" content="게임 기획자 정명훈의 포트폴리오 · {title}. Tavern Heros와 게이트 공성전 제작 문서, 프로젝트 경험과 플레이 기록.">
+  <meta name="description" content="게임 기획자 정명훈의 포트폴리오 · {title}. 게임 기획 문서와 제작 게임 소개, 프로젝트 경험과 플레이 기록.">
   <link rel="stylesheet" href="portfolio.css">
-  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="layout.css?v=plans-2">
   <script defer src="navigation.js"></script>
   {extra_head}
 </head>
@@ -67,7 +122,7 @@ intro = intro[:intro.index('<h1')] + '''<h1 id="feature-title"><span>“이번 �
       <p class="intro-identity">로봇공학을 전공한 게임 기획자 <strong>정명훈</strong>입니다.</p>
       <p class="poster-premise">용병을 한 명 더 고용할까, 선술집을 키울까?<br>두 선택이 모두 매력적인 순간을 찾기 위해 직접 게임을 만들고 플레이합니다.</p>
       <div class="poster-actions">
-        <a class="intro-primary" href="plans.html">게임 제작 문서 보기</a>
+        <a class="intro-primary" href="plans.html">기획서와 제작 게임 보기</a>
         <a href="#profile">프로필 보기</a>
       </div>
     </div>
@@ -83,6 +138,9 @@ write_page('overview', intro, '''<link rel="stylesheet" href="keywords.css?v=pag
     function followPreviousLink() {
       const destinations = {
         '#portfolio': 'plans.html', '#production-docs': 'plans.html',
+        '#raid-project': 'plans.html', '#afterglow-project': 'plans.html',
+        '#squad-project': 'plans.html', '#cookie-project': 'plans.html',
+        '#journal-project': 'plans.html', '#battlefield-project': 'plans.html',
         '#tavern-heros-project': 'plans.html', '#gate-siege-project': 'plans.html',
         '#games': 'games.html', '#played-games': 'games.html', '#profile-details': 'profile.html'
       };
@@ -93,7 +151,7 @@ write_page('overview', intro, '''<link rel="stylesheet" href="keywords.css?v=pag
     addEventListener('hashchange', followPreviousLink);
   </script>''')
 
-write_page('plans', Path('plans.html').read_text(encoding='utf-8'), '<script defer src="plans.js"></script>')
+write_page('plans', Path('plans.html').read_text(encoding='utf-8'), '<script defer src="plans.js?v=plans-2"></script>')
 
 games = section('<section id="games"', '<section id="profile-details"')
 games = games.replace('<h2>플레이한 게임</h2>', '<h1>플레이 기록</h1>')
