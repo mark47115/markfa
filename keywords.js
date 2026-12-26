@@ -10,7 +10,11 @@
   let photos = [];
   let current = 0;
 
-  const captionFor = link => link.closest('figure').querySelector('figcaption').textContent.trim();
+  function captionFor(link) {
+    const title = link.closest('.ai-reel')?.querySelector('h3').textContent;
+    const text = link.closest('figure').querySelector('figcaption').textContent.trim();
+    return title ? title + ' · ' + text : text;
+  }
   const galleryLinks = '.keyword-media figure a, a.photo-open:not([target])';
   for (const link of document.querySelectorAll(galleryLinks)) {
     link.setAttribute('aria-haspopup', 'dialog');
@@ -25,7 +29,8 @@
     photo.src = original.href = item.href;
     photo.alt = item.querySelector('img').alt;
     caption.textContent = captionFor(item);
-    counter.textContent = photos.length > 1 ? (current + 1) + ' / ' + photos.length : '특허 공개 내역';
+    counter.textContent = photos.length > 1 ? (current + 1) + ' / ' + photos.length :
+      item.closest('#workspace') ? 'AI 작업 환경' : '특허 공개 내역';
     for (const [i, button] of Array.from(strip.children).entries()) {
       button.setAttribute('aria-pressed', String(i === current));
     }
@@ -33,9 +38,8 @@
   }
 
   function openGallery(link) {
-    // A preview and its expanded case study may feature the same frame.
-    const links = link.closest('article').querySelectorAll('.keyword-media figure a');
-    photos = [...new Map(Array.from(links, item => [item.href, item])).values()];
+    const group = link.closest('[data-gallery], article');
+    photos = Array.from(group.querySelectorAll('.keyword-media figure a'));
     strip.replaceChildren();
     previous.hidden = next.hidden = strip.hidden = photos.length === 1;
     if (!strip.hidden) {
@@ -60,9 +64,67 @@
     event.preventDefault();
     openGallery(link);
   });
-  // Support links to the examples even when the disclosure starts closed.
+
+  const tree = document.querySelector('.workspace-tree');
+  const picker = tree.querySelector('.path-picker');
+  const routeCaption = tree.querySelector('#path-caption');
+  const routes = {
+    all: routeCaption.textContent,
+    codex: 'Codex로 Higgsfield에서 시안을 만들고, Tripo와 Meshy로 만든 3D 모델을 Blender에서 다듬습니다.',
+    claude: 'Claude Code로 Blender와 Cascadeur에서 동작을 만들고, Unity나 Unreal Engine에서 입력과 판정을 연결합니다.'
+  };
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const diagrams = tree.querySelectorAll('.tree-landscape, .tree-portrait');
+
+  // Both agents connect at once, then each branch draws its four tools in order.
+  function trace(diagram) {
+    if (!diagram.animate || reduceMotion.matches || !diagram.getClientRects().length) return;
+    for (const animation of diagram.getAnimations({subtree: true})) {
+      if (animation.id === 'route-trace') animation.cancel();
+    }
+    const selected = tree.dataset.path || 'all';
+    const nextTool = {codex: 125, claude: 125};
+    for (const line of diagram.querySelectorAll('.tree-edges line')) {
+      const {branch, from, to} = line.dataset;
+      if (selected !== 'all' && selected !== branch) continue;
+      const trunk = from === 'studio';
+      const delay = trunk ? 0 : nextTool[branch];
+      const duration = trunk ? 125 : 750 / 4;
+      if (!trunk) nextTool[branch] += duration;
+      line.animate([
+        {strokeDasharray: '1 1', strokeDashoffset: 1},
+        {strokeDasharray: '1 1', strokeDashoffset: 0}
+      ], {id: 'route-trace', duration, delay, easing: 'ease-in-out', fill: 'backwards'});
+      const node = diagram.querySelector(`use[data-branch="${branch}"][href="#wn-${to}"]`);
+      node.animate([{opacity: .15}, {opacity: 1}], {
+        id: 'route-trace', duration: duration * .4, delay: delay + duration * .6, fill: 'backwards'
+      });
+    }
+  }
+
+  picker.hidden = false;
+  picker.addEventListener('click', event => {
+    const button = event.target.closest('[data-path]');
+    if (!button) return;
+    tree.dataset.path = button.dataset.path;
+    for (const item of picker.querySelectorAll('button')) {
+      item.setAttribute('aria-pressed', String(item === button));
+    }
+    routeCaption.textContent = routes[button.dataset.path];
+    diagrams.forEach(trace);
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio >= .7) trace(entry.target.ownerSVGElement);
+      }
+    }, {threshold: .7});
+    diagrams.forEach(svg => observer.observe(svg.querySelector('use[data-branch="shared"]')));
+  }
+
+  // Open the matching disclosure when arriving from a shared link.
   function showLinkedCase() {
-    if (!['#ai-tavern', '#ai-gate'].includes(location.hash)) return;
+    if (!['#ai-tavern', '#ai-gate', '#ai-examples', '#workspace'].includes(location.hash)) return;
     const item = document.getElementById(location.hash.slice(1));
     item.closest('details').open = true;
     item.scrollIntoView({block: 'start'});

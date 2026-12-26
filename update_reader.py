@@ -183,9 +183,15 @@ intro = intro[:intro.index('<h1')] + '''<h1 id="feature-title"><span>회사가 �
 ''' + intro[intro.index('<section id="profile"'):]
 intro = intro.replace('href="#profile-details"', 'href="profile.html"').replace('>↓</span>', '>→</span>')
 intro = intro.replace('최우수 디자인 선정, 특허 등록', '최우수 디자인 선정, 특허 공개')
-intro += Path('keywords.html').read_text(encoding='utf-8')
-write_page('overview', intro, '''<link rel="stylesheet" href="keywords.css?v=intro-5">
-  <script defer src="keywords.js?v=examples-4"></script>
+# Reuse the original desktop and mobile diagrams, including their node coordinates.
+tree = section('<figure class="workspace-tree"', '<figcaption><span class="tree-description">')
+tree += '''<figcaption>
+  <span class="tree-description">My Workspace에서 Codex는 Tripo, Meshy, Higgsfield, Blender로 에셋을 제작합니다. Claude Code는 Blender, Unity, Unreal Engine, Cascadeur로 액션을 제작하고 게임을 구현합니다.</span>
+  <span id="path-caption" aria-live="polite">Codex와 Claude Code는 Blender를 함께 사용합니다.</span>
+</figcaption></figure>'''
+intro += Path('keywords.html').read_text(encoding='utf-8').replace('<!-- workspace-tree -->', tree)
+write_page('overview', intro, '''<link rel="stylesheet" href="keywords.css?v=workspace-1">
+  <script defer src="keywords.js?v=workspace-1"></script>
   <script>
     function followPreviousLink() {
       const destinations = {
