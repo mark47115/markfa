@@ -33,7 +33,9 @@
   }
 
   function openGallery(link) {
-    photos = [...link.closest('article').querySelectorAll('.keyword-media figure a')];
+    // A preview and its expanded case study may feature the same frame.
+    const links = link.closest('article').querySelectorAll('.keyword-media figure a');
+    photos = [...new Map(Array.from(links, item => [item.href, item])).values()];
     strip.replaceChildren();
     previous.hidden = next.hidden = strip.hidden = photos.length === 1;
     if (!strip.hidden) {

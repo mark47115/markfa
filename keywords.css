@@ -178,58 +178,94 @@
 #ai :focus-visible {outline: 3px solid var(--gold); outline-offset: 3px}
 #ai ol {list-style: none; padding: 0; margin: 0; counter-reset: stage}
 #ai li {counter-increment: stage}
-.ai-strengths, .ai-process ol {
+.ai-strengths {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: clamp(24px, 2.6vw, 40px);
-}
-.ai-strengths li {border-top: 2px solid var(--ai-rule); padding-top: 16px}
-.ai-strengths li > span {
-  color: var(--gold);
-  font: 750 16px/1.55 var(--font);
-}
-.ai-strengths li > span::before {
-  content: counter(stage, decimal-leading-zero) "  /  ";
-  font-variant-numeric: tabular-nums;
-  white-space: pre;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--photo-gap);
 }
 .ai-strengths h3 {
-  margin: 8px 0 12px;
-  font: 800 clamp(21px,1.75vw,25px)/1.4 var(--font);
-  letter-spacing: -.035em;
-  text-wrap: balance;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font: 800 clamp(20px, 1.7vw, 25px)/1.35 var(--font);
   color: var(--poster-text);
 }
-.ai-strengths p, .ai-process li, #ai dd, #ai details p {
+.ai-strengths h3::before, .ai-steps summary::before {
+  content: counter(stage, decimal-leading-zero);
+  color: var(--gold);
+  font: 750 15px/1.5 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.ai-steps summary::before {margin-right: 10px}
+.ai-preview {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 1.84;
+  align-items: stretch;
+  gap: 0;
+}
+.ai-preview figure, .ai-preview a {height: 100%; min-height: 0}
+.ai-preview a {background: #100f14}
+.ai-preview img {height: 100%; object-fit: contain}
+.ai-scenes {
+  grid-template-columns: 32fr 27fr 27fr;
+  gap: 1.35%;
+}
+.ai-scenes a {border-radius: 6px}
+.ai-scenes a::after {
+  width: 25px;
+  height: 25px;
+  bottom: 5px;
+  right: 5px;
+  background-size: 17px;
+}
+.ai-strengths p, #ai dd, #ai details p {
   color: var(--poster-muted);
   font-size: clamp(15px,1.12vw,16px);
   line-height: 1.73;
   text-wrap: pretty;
 }
-.ai-strengths p {margin: 0}
-.ai-strengths strong, .ai-strengths .ai-result {color: var(--gold); font-weight: 700}
-.ai-strengths strong {white-space: nowrap}
-.ai-strengths .ai-result {margin-top: 10px; font-size: 15px}
-.ai-process h3 {font: 750 20px/1.45 var(--font); margin: 0 0 14px}
-.ai-process ol {
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: var(--photo-gap);
+.ai-strengths p {margin: 14px 0 0}
+.ai-strengths strong {color: var(--gold); font-weight: 700; white-space: nowrap}
+.ai-process {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  border-top: 1px solid var(--ai-rule);
+  padding: clamp(18px, 2vw, 26px) 0 0;
 }
-.ai-process li {border-top: 1px solid var(--ai-rule); padding-top: 14px}
-.ai-process strong {
-  display: block;
-  font-size: clamp(16px,1.28vw,19px);
-  line-height: 1.5;
-  margin-bottom: 6px;
-  color: var(--poster-text);
-}
-.ai-process strong::before, .ai-steps summary::before {
-  content: counter(stage,decimal-leading-zero);
+.ai-process h3 {
+  margin: 0;
   color: var(--gold);
-  margin-right: 10px;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-  font-weight: 800;
+  font: 750 17px/1.55 var(--font);
+}
+.ai-process ol {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  color: var(--poster-text);
+  font: 650 clamp(15px,1.2vw,18px)/1.55 var(--font);
+}
+.ai-process li {display: flex; align-items: center}
+.ai-process li:not(:last-child) {flex: 1}
+.ai-process li:not(:last-child)::before {
+  content: "";
+  order: 1;
+  height: 1px;
+  background: #ab9174;
+  flex: 1;
+  margin-left: clamp(12px,1.7vw,30px);
+}
+.ai-process li:not(:last-child)::after {
+  content: "";
+  order: 2;
+  width: 7px;
+  height: 7px;
+  margin: 0 clamp(12px,1.7vw,30px) 0 -7px;
+  border: solid #ab9174;
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
 }
 #ai summary {
   display: flex;
@@ -336,21 +372,44 @@
 .ai-steps li:last-child {border-bottom: 1px solid var(--ai-rule)}
 #ai .ai-steps p {margin: 10px 0 16px 30px}
 @media (max-width: 1050px) {
-  .ai-strengths {grid-template-columns: minmax(0,1fr); gap: 20px}
-  .ai-strengths h3 {margin: 6px 0 8px}
-  .ai-process ol {grid-template-columns: repeat(2,minmax(0,1fr))}
   .ai-case-body {grid-template-columns: minmax(0,1fr)}
   #ai-tavern .keyword-media {grid-template-columns: repeat(2,minmax(0,1fr))}
   .ai-portrait {max-width: 560px; justify-self: center}
 }
 @media (max-width: 860px) {
+  .ai-process {display: grid; gap: 14px}
+  .ai-process ol {font-size: 14px}
+  .ai-strengths {grid-template-columns: minmax(0,1fr); gap: 24px}
+  .ai-strengths li {
+    display: grid;
+    grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+    grid-template-rows: auto auto;
+    gap: 8px 20px;
+  }
+  .ai-preview {grid-area: 1 / 1 / 3 / 2; align-self: center}
+  .ai-strengths h3 {align-self: end; margin: 0}
+  .ai-strengths p {margin: 0; align-self: start}
   #ai .keyword-copy h2 em {white-space: normal}
   .ai-case-heading {grid-template-columns: minmax(0,1fr); gap: 14px}
   .ai-doc {grid-area: auto; justify-self: start}
 }
 @media (max-width: 620px) {
-  .ai-process ol, #ai-tavern .keyword-media {grid-template-columns: minmax(0,1fr)}
-  .ai-process li {padding-top: 12px}
+  .ai-strengths li {display: block}
+  .ai-strengths h3 {margin: 0 0 10px}
+  .ai-strengths p {margin: 10px 0 0}
+  .ai-process ol {display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px}
+  .ai-process li:not(:last-child)::after {display: none}
+  .ai-process li::before, .ai-process li:not(:last-child)::before {
+    content: counter(stage,decimal-leading-zero);
+    order: 0;
+    flex: none;
+    margin: 0 7px 0 0;
+    height: auto;
+    background: none;
+    color: var(--gold);
+    font-size: 13px;
+  }
+  #ai-tavern .keyword-media {grid-template-columns: minmax(0,1fr)}
   .ai-case-heading h3 {display: grid}
   .ai-doc {font-size: 14px; padding: 8px 12px}
   #ai summary {font-size: 15px}
@@ -359,7 +418,6 @@
   .example-label small {font-size: 13px}
   .ai-examples > summary .disclosure-action {padding: 7px 10px; font-size: 14px}
   .ai-steps .disclosure-action {font-size: 13px; padding-left: 8px}
-  .ai-strengths li > span {font-size: 15px}
   .ai-case {padding-top: 20px}
 }
 @media print {
