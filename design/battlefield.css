@@ -1,0 +1,88 @@
+* {box-sizing: border-box}
+html {
+  color-scheme: dark;
+  background: #0c0e15;
+  color: #e8eaf1;
+  font: 500 17px/1.7 "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  scroll-padding-top: 140px;
+}
+body, figure {margin: 0}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0 3vw;
+  background: #11141c;
+  border-bottom: 1px solid #333c4c;
+}
+.tools, nav, footer {display: flex; align-items: center; gap: clamp(12px,2vw,30px)}
+.tools, nav, main {max-width: 1240px; margin-inline: auto}
+a {color: #f1c04e; text-decoration: none}
+a:hover {color: white}
+:focus-visible {outline: 2px solid #f1c04e; outline-offset: 2px}
+.tools {font-size: 14px; font-weight: 700; min-height: 52px}
+h1 {font-size: 18px; margin: 0 auto 0 0}
+.tools a {padding-block: 12px; white-space: nowrap}
+nav {gap: 0; font-weight: bold; font-size: 15px}
+nav a {
+  padding: 10px 18px;
+  border-bottom: 3px solid transparent;
+  color: #b8c2d3;
+  text-align: center;
+}
+nav b {display: none}
+nav [aria-current] {color: #f1c04e; border-color: currentColor; background: #222632}
+main {width: 94%}
+section {padding: clamp(12px, 2vw, 32px) 0 56px}
+section:focus {outline: none}
+.figure {display: block; margin: 20px auto; cursor: zoom-in}
+.figure:first-child {margin-top: 0}
+.figure img {width: 100%; display: block; height: auto}
+.figure:hover {outline: 1px solid #dbb454; outline-offset: 2px}
+h2 {margin: 48px 0 16px; padding-top: 24px; border-top: 1px solid #3b4557; font-size: clamp(23px, 2.2vw, 30px)}
+h2:first-child {margin-top: 0; padding-top: 0; border: 0}
+h3 {margin: 32px 0 10px; color: #f1c04e}
+p {margin: 6px 0}
+dl {margin: 24px 0; padding: 16px 20px; background: #181d29}
+dt {float: left; color: #f1c04e; font-weight: 700}
+dd {margin: 0 0 0 4em}
+dt:not(:first-child) {margin-top: 12px}
+dd + dt + dd {margin-top: 12px}
+.comparison {display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: center; margin-top: 24px}
+figcaption {font-weight: bold}
+figure:last-child figcaption {color: #f1c04e}
+.comparison img {object-fit: contain; aspect-ratio: 1; background: #11141c}
+.table-wrap {overflow-x: auto; margin: 20px 0}
+table {border-collapse: collapse; width: 100%; font-size: 16px}
+th, td {padding: 12px 14px; border: 1px solid #364055; white-space: pre-line; text-align: left}
+th {background: #1b2230; color: #ffd682}
+th[scope="row"] {width: 17%; background: #151a24; color: #f1f3fa}
+.cols-3 {min-width: 580px}
+.cols-4 {min-width: 760px}
+footer {border-top: 1px solid #333c4c; margin-top: 36px; padding-top: 18px; justify-content: space-between; font-weight: bold}
+footer a {padding: 10px 0}
+@media (max-width: 750px) {
+  html {font-size: 15px}
+  h1 span, nav span {display: none}
+  nav a {padding-inline: 3px; flex: 1; font-size: 14px}
+  nav b {display: inline}
+  .tools {font-size: 12px; gap: 10px}
+  h1 {font-size: 15px}
+  .comparison {grid-template-columns: minmax(0,1fr); gap: 4px}
+  .comparison img {aspect-ratio: auto}
+  .figure {margin: 16px 0}
+  table {font-size: 14px}
+  th, td {padding: 10px}
+  th[scope="row"] {min-width: 88px}
+  dl {padding: 12px}
+  dd {margin-left: 3em}
+  footer {font-size: 13px}
+}
+@media print {
+  header, footer {display: none}
+  main section[hidden] {display: block}
+  .figure, tr {break-inside: avoid}
+  section {break-before: page}
+}

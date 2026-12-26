@@ -1,6 +1,6 @@
 (() => {
   const catalog = document.querySelector('.brief-catalog');
-  const documents = [...catalog.querySelectorAll('.brief-row')];
+  const documents = [...catalog.querySelectorAll('a[data-reader]')];
   const reader = document.getElementById('game-reader');
   const list = document.querySelector('.reading-surface');
   const frameHost = reader.querySelector('.frame-host');
@@ -54,7 +54,7 @@
     if (current) navigate('#portfolio');
   }
   catalog.addEventListener('click', event => {
-    const item = event.target.closest('a.brief-row');
+    const item = event.target.closest('a[data-reader]');
     if (!item || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     navigate('#' + item.id);

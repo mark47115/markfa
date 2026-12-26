@@ -3,6 +3,7 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import shutil
+from battlefield import publish_workbook
 
 root = Path('public')
 source = (root / 'index.html').read_text(encoding='utf-8')
@@ -20,6 +21,7 @@ shutil.copytree('keyword-photos', root / 'keyword-photos', dirs_exist_ok=True)
 
 design = root / 'design'
 shutil.copytree('design', design, dirs_exist_ok=True)
+publish_workbook(design)
 pdf_titles = {
     'raid': '레이드 시뮬레이션',
     'afterglow': '잔광의 항전',
@@ -142,7 +144,7 @@ def write_page(key, content, extra_head=''):
   <title>{title} | 정명훈 게임 기획 포트폴리오</title>
   <meta name="description" content="게임 기획자 정명훈의 포트폴리오 · {title}. 게임 기획 문서와 제작 게임 소개, 프로젝트 경험과 플레이 기록.">
   <link rel="stylesheet" href="portfolio.css">
-  <link rel="stylesheet" href="layout.css?v=doppler">
+  <link rel="stylesheet" href="layout.css?v=documents-2">
   {extra_head}
 </head>
 <body data-page="{key}">
@@ -185,6 +187,7 @@ write_page('overview', intro, '''<link rel="stylesheet" href="keywords.css?v=ai-
         '#raid-project': 'plans.html', '#afterglow-project': 'plans.html',
         '#squad-project': 'plans.html', '#cookie-project': 'plans.html',
         '#journal-project': 'plans.html', '#battlefield-project': 'plans.html',
+        '#dungeon-project': 'plans.html',
         '#tavern-heros-project': 'plans.html', '#gate-siege-project': 'plans.html',
         '#doppler-project': 'plans.html',
         '#games': 'games.html', '#played-games': 'games.html', '#profile-details': 'profile.html'
@@ -196,7 +199,7 @@ write_page('overview', intro, '''<link rel="stylesheet" href="keywords.css?v=ai-
     addEventListener('hashchange', followPreviousLink);
   </script>''')
 
-write_page('plans', Path('plans.html').read_text(encoding='utf-8'), '<script defer src="plans.js?v=wide-1"></script>')
+write_page('plans', Path('plans.html').read_text(encoding='utf-8'), '<script defer src="plans.js?v=separate-2"></script>')
 
 games = section('<section id="games"', '<section id="profile-details"')
 games = games.replace('<h2>플레이한 게임</h2>', '<h1>플레이 기록</h1>')

@@ -4,26 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>낙화의 전장 맵 디자인 개선 제안 | 도깨비의 세계</title>
-  <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="battlefield.css">
 </head>
 <body>
   <header>
-    <strong>도깨비의 세계</strong>
-    <a href="battlefield.xlsx" download="도깨비의세계_제안_세력전맵디자인.xlsx">엑셀 원본 다운로드 ↓</a>
-  </header>
-  <main class="proposal">
-    <h1>낙화의 전장 맵 디자인 개선 제안</h1>
-    <p>낙화의 전장을 플레이하며 맵 구조와 몬스터 배치가 세 진영의 전투에 적합한지 의문이 들었습니다. 세 진영에서 중앙과 외곽으로 이어지는 길을 중심으로 두 지도를 비교했습니다.</p>
-    <div class="maps">
-      <a href="map-1.png" target="_blank" rel="noopener">
-        <h2>기존 전장 <span>원본 크기로 보기 ↗</span></h2>
-        <img src="map-1.png" width="729" height="700" alt="사각형의 중앙 통로와 세 진영의 출발 지점">
-      </a>
-      <a href="map-2.png" target="_blank" rel="noopener">
-        <h2>개선안 <span>원본 크기로 보기 ↗</span></h2>
-        <img src="map-2.png" width="1415" height="1111" alt="세 진영에서 원형 중앙 구역과 외곽을 잇는 대칭형 전장">
-      </a>
+    <div class="tools">
+      <h1>낙화의 전장 <span>맵 디자인 개선 제안</span></h1>
+      <a id="excel" href="ms-excel:ofv|u|https://mark47115.github.io/markfa/design/battlefield.xlsx">Excel 앱에서 열기 ↗</a>
+      <a href="battlefield.xlsx" download="도깨비의세계_제안_세력전맵디자인.xlsx">원본 저장 ↓</a>
     </div>
-  </main>
+    <nav aria-label="엑셀 시트"><!-- tabs --></nav>
+  </header>
+  <main><!-- sheets --></main>
+  <script>
+    const sheets = [...document.querySelectorAll('main section')];
+    const tabs = [...document.querySelectorAll('nav a')];
+    function showSheet() {
+      const active = sheets.find(sheet => '#' + sheet.id === location.hash) || sheets[0];
+      sheets.forEach((sheet, i) => {
+        sheet.hidden = sheet !== active;
+        if (sheet === active) tabs[i].setAttribute('aria-current', 'page');
+        else tabs[i].removeAttribute('aria-current');
+      });
+      window.scrollTo(0, 0);
+    }
+    addEventListener('hashchange', showSheet);
+    showSheet();
+  </script>
 </body>
 </html>
