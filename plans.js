@@ -8,6 +8,17 @@
   let current = null;
   let scrollPosition = 0;
 
+  const workbook = catalog.querySelector('.workbook-open');
+  workbook.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey || workbook.protocol !== 'https:') return;
+    // Keep the anchor's normal download. Excel can open the public URL in
+    // read-only mode, but the site cannot access a visitor's download folder.
+    const excel = document.createElement('a');
+    excel.href = 'ms-excel:ofv|u|' + workbook.href;
+    setTimeout(() => excel.click(), 0);
+  });
+
   function reveal(item) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const target = frameHost.getBoundingClientRect();

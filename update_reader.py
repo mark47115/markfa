@@ -150,7 +150,7 @@ def write_page(key, content, extra_head=''):
   <title>{title} | 정명훈 게임 기획 포트폴리오</title>
   <meta name="description" content="게임 기획자 정명훈의 포트폴리오 · {title}. 게임 기획 문서와 제작 게임 소개, 프로젝트 경험과 플레이 기록.">
   <link rel="stylesheet" href="portfolio.css">
-  <link rel="stylesheet" href="layout.css?v=documents-2">
+  <link rel="stylesheet" href="layout.css?v=order-3">
   {extra_head}
 </head>
 <body data-page="{key}">
@@ -205,7 +205,7 @@ write_page('overview', intro, '''<link rel="stylesheet" href="keywords.css?v=int
     addEventListener('hashchange', followPreviousLink);
   </script>''')
 
-write_page('plans', Path('plans.html').read_text(encoding='utf-8'), '<script defer src="plans.js?v=separate-2"></script>')
+write_page('plans', Path('plans.html').read_text(encoding='utf-8'), '<script defer src="plans.js?v=excel-3"></script>')
 
 games = section('<section id="games"', '<section id="profile-details"')
 games = games.replace('<h2>플레이한 게임</h2>', '<h1>플레이 기록</h1>')

@@ -106,17 +106,58 @@
   clip-path: inset(0 0 0 57%);
   transform-origin: 80% 50%;
 }
+.workbook-actions {
+  display: flex;
+  gap: 6px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.workbook-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.workbook-open {
+  padding: 8px 14px;
+  border-radius: 5px;
+  color: var(--poster-text);
+  background: var(--poster);
+  text-decoration: none;
+}
+.workbook-open::after {content: ""; position: absolute; inset: 0}
+.workbook-open:is(:hover,:focus-visible) {color: var(--gold); text-decoration: none}
+.workbook-preview {position: relative; z-index: 1; color: var(--green); text-underline-offset: 4px}
+.workbook-preview:hover {color: var(--ink)}
+.workbook-actions a:focus-visible {outline: 2px solid var(--green); outline-offset: 3px}
 .brief-row[target="_blank"] .brief-meta::after {
   content: "↗";
   color: var(--green);
   font: 700 16px/1 var(--font);
 }
+@media (min-width: 601px) and (max-width: 900px) {
+  #battlefield-project .brief-media img {
+    height: min(96%, 33vw);
+    top: 50%;
+    translate: 20% -50%;
+  }
+}
 @media (max-width: 600px) {
+  .workbook-actions {grid-column: 1/-1; grid-row: 5; margin-top: 12px; column-gap: 12px}
+  .workbook-actions a {font-size: 13px; gap: 4px}
+  .workbook-open {padding-inline: 10px}
   .brief-copy p {font-size: 14px}
   .brief-copy .keyword-boxes {align-content: start}
   #cookie-project .brief-media img {width: 208%; object-position: right 46%}
   #battlefield-project .brief-media img {right: 60%; height: 82%; top: 5%}
   #dungeon-project .brief-media img {width: 122%; object-position: 97% 43%}
+}
+@media (max-width: 360px) {
+  .workbook-actions {column-gap: 8px}
+  .workbook-open {padding-inline: 7px}
 }
 #game-reader .frame-host, #game-reader iframe {display: block; width: 100%; height: 100%; border: 0}
 #game-reader .close-doc, #game-reader .switch-doc {
