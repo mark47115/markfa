@@ -56,8 +56,32 @@
 }
 .keyword-media a {
   display: block;
+  position: relative;
   cursor: zoom-in;
   border-radius: 10px;
+}
+.keyword-media a::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  background: #211a27e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 24 24' fill='none' stroke='%23fff8ed' stroke-linecap='round' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6M7 10h6m-3-3v6'/%3E%3C/svg%3E") center no-repeat;
+  pointer-events: none;
+}
+.keyword-media a:is(:hover,:focus-visible)::after {
+  border-color: var(--gold);
+  background-color: #543c2d;
+}
+.photo-open[aria-haspopup]::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23251e29' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.9'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='8' cy='9' r='1.5'/%3E%3Cpath d='m3 17 5-4 4 3 4-6 5 6'/%3E%3C/svg%3E");
 }
 .keyword-media img {
   display: block;
@@ -99,6 +123,7 @@
 .photo-open span {font-weight: 600; font-size: 14px; color: var(--deep)}
 .photo-open:hover {background: var(--gold-hover); text-decoration: none}
 @media print {
+  .keyword-media a::after, .photo-open::before {display: none}
   .keyword-stories article {
     --poster: white;
     --poster-text: var(--ink);
@@ -142,112 +167,60 @@
   .photo-open {font-size: 14px; min-height: 44px; padding: 8px 12px; gap: 8px}
   .photo-open span {font-size: 13px}
   .keyword-media a {border-radius: 7px}
+  .keyword-media a::after {width: 28px; height: 28px; right: 6px; bottom: 6px; background-size: 18px}
   .keyword-media figcaption {margin-top: 9px; font-size: 14px; line-height: 1.55}
   .keyword-media figcaption strong {font-size: 15px}
 }
 @media (max-width: 370px) {
   .event-portraits, .event-mixed {grid-template-columns: minmax(0,1fr)}
 }
-#ai {
-  --ai-rule: #645567;
-  background: var(--poster);
-  row-gap: clamp(28px, 3vw, 48px);
-}
-.ai-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: clamp(30px, 5vw, 72px);
-}
-#ai .keyword-copy {display: block}
-#ai .ai-label {
-  margin: 0 0 14px;
-  color: var(--gold);
-  font-weight: 750;
-  line-height: 1.4;
-}
-#ai-title {
-  font-size: clamp(40px, 4vw, 59px);
-  line-height: 1.16;
-  letter-spacing: -.05em;
-}
-.ai-intro .keyword-copy p:last-child {max-width: 23em; margin-top: 24px}
-.ai-strengths {border-top: 2px solid var(--poster-text)}
-.ai-strengths li {
-  position: relative;
-  border-bottom: 1px solid var(--ai-rule);
-  padding: 20px 0 22px 44px;
-}
-.ai-strengths li::before {
-  content: counter(stage, decimal-leading-zero) ".";
-  position: absolute;
-  left: 0;
-  top: 21px;
-  font: 750 16px/1.6 var(--font);
-  color: var(--gold);
-  font-variant-numeric: tabular-nums;
-}
-.ai-strengths li > span {
-  display: inline-block;
-  border: 1px solid #b49874;
-  padding: 2px 9px;
-  font: 700 14px/1.55 var(--font);
-  color: var(--gold);
-}
-.ai-strengths h3 {
-  margin: 10px 0 8px;
-  font: 800 clamp(21px,1.8vw,27px)/1.4 var(--font);
-  letter-spacing: -.035em;
-  color: var(--poster-text);
-}
-.ai-strengths p {margin: 0; color: var(--poster-muted); font-size: 16px; line-height: 1.78}
-.ai-strengths strong, .ai-strengths .ai-result {color: var(--gold); font-weight: 700}
-.ai-strengths .ai-result {margin-top: 10px; font-size: 15px}
-.ai-process h3 {font: 750 20px/1.45 var(--font); margin: 0 0 14px}
-.ai-examples {border-top: 1px solid var(--ai-rule)}
-#ai .ai-examples > summary {font-size: 19px; gap: 16px; min-height: 54px; padding: 18px 0 0}
-.ai-examples > summary span {font: 500 15px/1.6 var(--font); color: var(--poster-muted)}
-.ai-examples[open] > summary {margin-bottom: 22px}
-.ai-case + .ai-case {margin-top: 34px}
-.ai-doc {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
-  min-height: 46px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--poster-text);
-  border: 1px solid #897782;
-  border-radius: 8px;
-  text-decoration: none;
-}
-.ai-doc {
-  background: var(--gold);
-  color: var(--poster);
-  border-color: var(--gold);
-}
-.ai-doc:hover {background: var(--gold-hover)}
+#ai {--ai-rule: #645567; background: var(--poster)}
 #ai :focus-visible {outline: 3px solid var(--gold); outline-offset: 3px}
 #ai ol {list-style: none; padding: 0; margin: 0; counter-reset: stage}
 #ai li {counter-increment: stage}
-.ai-process ol {
+.ai-strengths, .ai-process ol {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0,1fr));
-  gap: var(--photo-gap);
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(24px, 2.6vw, 40px);
 }
-.ai-process li, #ai dd, #ai details p {
+.ai-strengths li {border-top: 2px solid var(--ai-rule); padding-top: 16px}
+.ai-strengths li > span {
+  color: var(--gold);
+  font: 750 16px/1.55 var(--font);
+}
+.ai-strengths li > span::before {
+  content: counter(stage, decimal-leading-zero) "  /  ";
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+.ai-strengths h3 {
+  margin: 8px 0 12px;
+  font: 800 clamp(21px,1.75vw,25px)/1.4 var(--font);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  color: var(--poster-text);
+}
+.ai-strengths p, .ai-process li, #ai dd, #ai details p {
   color: var(--poster-muted);
-  font-size: clamp(15px,1.12vw,17px);
-  line-height: 1.72;
+  font-size: clamp(15px,1.12vw,16px);
+  line-height: 1.73;
   text-wrap: pretty;
 }
-.ai-process li {border-top: 1px solid var(--ai-rule); padding-top: 16px}
+.ai-strengths p {margin: 0}
+.ai-strengths strong, .ai-strengths .ai-result {color: var(--gold); font-weight: 700}
+.ai-strengths strong {white-space: nowrap}
+.ai-strengths .ai-result {margin-top: 10px; font-size: 15px}
+.ai-process h3 {font: 750 20px/1.45 var(--font); margin: 0 0 14px}
+.ai-process ol {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: var(--photo-gap);
+}
+.ai-process li {border-top: 1px solid var(--ai-rule); padding-top: 14px}
 .ai-process strong {
   display: block;
   font-size: clamp(16px,1.28vw,19px);
   line-height: 1.5;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   color: var(--poster-text);
 }
 .ai-process strong::before, .ai-steps summary::before {
@@ -260,25 +233,74 @@
 }
 #ai summary {
   display: flex;
-  min-height: 46px;
-  padding: 9px 2px;
+  min-height: 50px;
+  padding: 10px 2px;
   align-items: center;
   cursor: pointer;
   list-style: none;
   font-size: 16px;
+  touch-action: manipulation;
+  color: var(--poster-text);
 }
-#ai summary::-webkit-details-marker {display:none}
-#ai summary::after {
-  content: '+';
+#ai summary::-webkit-details-marker {display: none}
+#ai .ai-examples > summary {
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid #a58b72;
+  border-radius: 9px;
+  background: #362c34;
+  font-size: 19px;
+}
+.example-label {display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px}
+.example-label small {font: 500 15px/1.5 var(--font); color: var(--poster-muted)}
+.disclosure-action {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
   margin-left: auto;
-  padding-left: 12px;
+  gap: 10px;
+  padding: 3px 6px 3px 14px;
+  font: 700 14px/1.5 var(--font);
   color: var(--gold);
-  font: 500 22px/1 var(--font);
 }
-#ai details[open] summary::after {content: '−'}
-#ai summary:hover, #ai details[open] summary {color: var(--gold)}
+.ai-examples > summary .disclosure-action {
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--poster);
+  font-size: 15px;
+}
+.disclosure-action::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+#ai details:not([open]) > summary .disclosure-action span:last-child,
+#ai details[open] > summary .disclosure-action span:first-child {display: none}
+#ai details[open] > summary .disclosure-action::after {transform: translateY(2px) rotate(225deg)}
+#ai details[open] > summary {color: var(--gold)}
+#ai summary:is(:hover,:focus-visible) {background: #44363d; color: var(--gold); border-color: var(--gold)}
+#ai .ai-examples > summary:is(:hover,:focus-visible) .disclosure-action {background: var(--gold-hover)}
+.ai-case + .ai-case {margin-top: 34px; border-top: 1px solid var(--ai-rule)}
+.ai-doc {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  min-height: 46px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 8px;
+  text-decoration: none;
+  background: var(--gold);
+  color: var(--poster);
+}
+.ai-doc:hover {background: var(--gold-hover); text-decoration: none}
 .ai-case {
-  border-top: 1px solid var(--ai-rule);
   padding-top: clamp(24px, 2.5vw, 36px);
 }
 .ai-case-heading {
@@ -312,19 +334,17 @@
 .ai-evidence-copy h4 {margin: 24px 0 12px; font-size: 19px}
 .ai-steps li {border-top: 1px solid var(--ai-rule)}
 .ai-steps li:last-child {border-bottom: 1px solid var(--ai-rule)}
-#ai .ai-steps p {margin: 0 0 16px 30px}
+#ai .ai-steps p {margin: 10px 0 16px 30px}
 @media (max-width: 1050px) {
+  .ai-strengths {grid-template-columns: minmax(0,1fr); gap: 20px}
+  .ai-strengths h3 {margin: 6px 0 8px}
   .ai-process ol {grid-template-columns: repeat(2,minmax(0,1fr))}
   .ai-case-body {grid-template-columns: minmax(0,1fr)}
   #ai-tavern .keyword-media {grid-template-columns: repeat(2,minmax(0,1fr))}
   .ai-portrait {max-width: 560px; justify-self: center}
 }
 @media (max-width: 860px) {
-  .ai-intro {grid-template-columns: minmax(0,1fr); gap: 22px}
-  #ai-title {font-size: clamp(32px, 6.7vw, 44px)}
-  .ai-intro .keyword-copy p:last-child {margin: 16px 0 0; max-width: none}
-  .ai-strengths li {padding: 18px 0 20px 36px}
-  .ai-strengths li::before {top: 19px}
+  #ai .keyword-copy h2 em {white-space: normal}
   .ai-case-heading {grid-template-columns: minmax(0,1fr); gap: 14px}
   .ai-doc {grid-area: auto; justify-self: start}
 }
@@ -334,17 +354,12 @@
   .ai-case-heading h3 {display: grid}
   .ai-doc {font-size: 14px; padding: 8px 12px}
   #ai summary {font-size: 15px}
-  .ai-strengths li {padding-left: 0}
-  .ai-strengths li > span {margin-left: 36px}
-  .ai-strengths p, .ai-strengths .ai-result {font-size: 15px}
-  #ai .ai-examples > summary {
-    display: grid;
-    grid-template-columns: minmax(0,1fr) auto;
-    gap: 4px 0;
-    font-size: 17px;
-  }
-  .ai-examples > summary span {grid-column: 1; font-size: 14px}
-  .ai-examples > summary::after {grid-area: 1 / 2 / span 2}
+  #ai .ai-examples > summary {font-size: 16px; gap: 6px; padding: 12px}
+  .example-label {display: grid; gap: 4px}
+  .example-label small {font-size: 13px}
+  .ai-examples > summary .disclosure-action {padding: 7px 10px; font-size: 14px}
+  .ai-steps .disclosure-action {font-size: 13px; padding-left: 8px}
+  .ai-strengths li > span {font-size: 15px}
   .ai-case {padding-top: 20px}
 }
 @media print {
@@ -378,7 +393,16 @@ html:has(#keyword-viewer[open]) {overflow: hidden}
   font-size: 14px;
   padding: 4px 12px 4px 20px;
 }
-.photo-toolbar a {color: inherit; margin-left: auto}
+.photo-toolbar a {color: var(--gold); margin-left: auto; text-underline-offset: 4px}
+#keyword-viewer .photo-close {
+  padding: 0 14px;
+  font-weight: 700;
+  background: var(--gold);
+  color: var(--poster);
+  border-radius: 6px;
+}
+#keyword-viewer .photo-close:hover {background: var(--gold-hover)}
+#keyword-viewer .photo-close:focus-visible {outline-color: var(--poster); outline-offset: -5px}
 .photo-count {font-variant-numeric: tabular-nums}
 .photo-stage {
   position: relative;
@@ -394,6 +418,7 @@ html:has(#keyword-viewer[open]) {overflow: hidden}
   top: 50%;
   transform: translateY(-50%);
   background: rgb(20 16 20 / .78);
+  border: 1px solid #ffffff80;
   font: 32px/1 sans-serif;
 }
 .photo-prev {left: 0}
@@ -425,9 +450,17 @@ html:has(#keyword-viewer[open]) {overflow: hidden}
   box-shadow: inset 0 0 0 2px var(--gold);
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .keyword-media a::after, .ai-doc, .photo-open, #ai summary, .disclosure-action {
+    transition: transform .18s, background-color .18s, border-color .18s, color .18s;
+  }
+  .keyword-media a:hover::after {transform: scale(1.1)}
+  .photo-open:hover, .ai-doc:hover {transform: translateY(-2px)}
   .keyword-media a:hover {outline: 2px solid var(--gold); outline-offset: 3px}
   .photo-strip button:hover {opacity: 1}
 }
 @media (max-width: 760px) {
   #photo-caption {font-size: 14px}
+}
+@media (max-width: 400px) {
+  .photo-toolbar {font-size: 13px; padding-inline: 8px; gap: 8px}
 }

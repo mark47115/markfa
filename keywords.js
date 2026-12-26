@@ -11,6 +11,13 @@
   let current = 0;
 
   const captionFor = link => link.closest('figure').querySelector('figcaption').textContent.trim();
+  const galleryLinks = '.keyword-media figure a, a.photo-open:not([target])';
+  for (const link of document.querySelectorAll(galleryLinks)) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.setAttribute('aria-controls', viewer.id);
+    const image = link.querySelector('img');
+    if (image) link.setAttribute('aria-label', image.alt + ' 크게 보기');
+  }
 
   function select(index) {
     current = (index + photos.length) % photos.length;
@@ -46,7 +53,7 @@
   }
 
   document.querySelector('.keyword-stories').addEventListener('click', event => {
-    const link = event.target.closest('.keyword-media figure a, a.photo-open:not([target])');
+    const link = event.target.closest(galleryLinks);
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     openGallery(link);
