@@ -176,7 +176,7 @@ intro = intro[:intro.index('<h1')] + '''<h1 id="feature-title"><span>“이번 �
 intro = intro.replace('href="#profile-details"', 'href="profile.html"').replace('>↓</span>', '>→</span>')
 intro = intro.replace('최우수 디자인 선정, 특허 등록', '최우수 디자인 선정, 특허 공개')
 intro += Path('keywords.html').read_text(encoding='utf-8')
-write_page('overview', intro, '''<link rel="stylesheet" href="keywords.css?v=gallery-1">
+write_page('overview', intro, '''<link rel="stylesheet" href="keywords.css?v=ai-1">
   <script defer src="keywords.js?v=gallery-1"></script>
   <script>
     function followPreviousLink() {
