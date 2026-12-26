@@ -10,12 +10,14 @@
   let photos = [];
   let current = 0;
 
+  const captionFor = link => link.closest('figure').querySelector('figcaption').textContent.trim();
+
   function select(index) {
     current = (index + photos.length) % photos.length;
     const item = photos[current];
     photo.src = original.href = item.href;
-    photo.alt = item.querySelector('img')?.alt || item.textContent;
-    caption.textContent = item.dataset.caption;
+    photo.alt = item.querySelector('img').alt;
+    caption.textContent = captionFor(item);
     counter.textContent = photos.length > 1 ? (current + 1) + ' / ' + photos.length : '특허 공개 내역';
     for (const [i, button] of Array.from(strip.children).entries()) {
       button.setAttribute('aria-pressed', String(i === current));
@@ -24,13 +26,13 @@
   }
 
   function openGallery(link) {
-    photos = [...link.closest('article').querySelectorAll('[data-caption]')];
+    photos = [...link.closest('article').querySelectorAll('.keyword-media figure a')];
     strip.replaceChildren();
     previous.hidden = next.hidden = strip.hidden = photos.length === 1;
     if (!strip.hidden) {
       photos.forEach((item, index) => {
         const button = document.createElement('button');
-        button.setAttribute('aria-label', item.dataset.caption);
+        button.setAttribute('aria-label', captionFor(item));
         const thumbnail = new Image();
         thumbnail.alt = '';
         thumbnail.src = item.href;
@@ -44,7 +46,7 @@
   }
 
   document.querySelector('.keyword-stories').addEventListener('click', event => {
-    const link = event.target.closest('a[data-caption], a.photo-open');
+    const link = event.target.closest('.keyword-media figure a, a.photo-open');
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     openGallery(link);
